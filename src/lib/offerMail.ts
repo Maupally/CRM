@@ -3,7 +3,9 @@
  * (it pastes into Gmail with its layout), with prices taken from the fee book for the chosen school year.
  */
 import { CITY_NAME, type City, type FeeYear } from '../../shared/fees';
-import { MOD_ORDER, PLACES, T } from './szablonyData';
+import { MOD_ORDER, MODULES, PLACES, T } from './szablonyData';
+import { MODULES as MODULES_LEGACY } from './szablonyDataLegacy';
+import { PRESETS_LEGACY, offerMailHtmlLegacy } from './offerMailLegacy';
 import { forms, greetingLine, type Greet } from '../../shared/greeting';
 
 type Lang = 'pl' | 'en';
@@ -76,11 +78,16 @@ function section(id: string, o: MailOpts): string {
 }
 
 export function offerMailHtml(o: MailOpts): string {
+  if (o.city !== 'katowice') return offerMailHtmlLegacy(o);
   const sections = MOD_ORDER.filter((id) => o.mods.includes(id)).map((id) => section(id, o)).join('');
   const g = o.greet || { name: '', title: 'pan' };
   const greeting = g.name.trim() ? greetingLine(g, o.lang) : '';
   return forms(`<div>${greeting ? P(esc(greeting)) : ''}${sections}<div>${T.closing[o.lang]}</div></div>`, g);
 }
+
+/** Katowice has the new, short mails; Kraków and Wrocław keep the earlier set. */
+export const presetsFor = (city: City) => (city === 'katowice' ? PRESETS : PRESETS_LEGACY);
+export const modulesFor = (city: City) => (city === 'katowice' ? MODULES : MODULES_LEGACY);
 
 /** The short SMS sent with the e-mail ("check your SPAM folder"). */
 export const companionSms = (lang: Lang, signature: string, greet?: Greet) =>

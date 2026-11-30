@@ -5,8 +5,8 @@ import { Check, Copy, MessageSquareText, Pencil, Plus, Search, Trash2 } from 'lu
 import { api } from '../api';
 import { ErrorBox, Loading, Modal, Seg, copyText, useAction, useToast, useToday } from '../components/ui';
 import { CITIES, CITY_NAME, pln, schoolYear, yearFor, type City, type FeeBook, type FeeItem, type FeeRow, type FeeYear } from '../../shared/fees';
-import { MODULES, SIGNATURE, TEMPLATES, type TplItem } from '../lib/szablonyData';
-import { PRESETS, companionSms, copyHtml, handoverHtml, offerMailHtml, type Handover } from '../lib/offerMail';
+import { SIGNATURE, TEMPLATES, type TplItem } from '../lib/szablonyData';
+import { companionSms, modulesFor, presetsFor, copyHtml, handoverHtml, offerMailHtml, type Handover } from '../lib/offerMail';
 import { GreetInput, NO_GREET } from '../components/GreetInput';
 import { personalize, type Greet } from '../../shared/greeting';
 
@@ -231,7 +231,11 @@ function MessageCard({ item, lang, child, pm, city, greet }: { item: TplItem; la
 /* ------------------------------------------------------------------ Mail z ofertą */
 
 function MailTab({ book, city, year, lang, child, greet }: { book: FeeBook; city: City; year: string; lang: Lang; child: string; greet: Greet }) {
+  const PRESETS = presetsFor(city);
+  const MODULES = modulesFor(city);
   const [mods, setMods] = useState<string[]>(PRESETS[0].mods);
+  // another city has another set of parts — start from its first preset
+  useEffect(() => { setMods(presetsFor(city)[0].mods); }, [city]);
   const [both, setBoth] = useState(false);
   const [edit, setEdit] = useState(false);
   const toast = useToast();
