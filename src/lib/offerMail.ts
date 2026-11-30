@@ -97,18 +97,17 @@ function section(id: string, o: MailOpts): string {
   }
   if (id === 'directions') {
     const dir = d.directions[l];
-    return H(T.directions_title[l]) + `<div style="margin:0 0 6px">${dir.address}</div><div>${BTN(d.mapsLink, l === 'en' ? 'Open in Google Maps' : 'Otwórz w Google Maps')}</div><div><br></div>` +
+    const how = l === 'en' ? 'See how to get to us' : 'Zobacz, jak do nas dojechać';
+    const maps = BTN(d.mapsLink, l === 'en' ? 'Open in Google Maps' : 'Otwórz w Google Maps');
+    // where the school has a short "how to get here" post, that is the whole guide — no long text in the mail
+    if (d.directionsLink) return H(T.directions_title[l]) + `<div style="margin:0 0 6px">${dir.address}</div><div>${BTN(d.directionsLink, how)}&nbsp; ${maps}</div><div><br></div>`;
+    return H(T.directions_title[l]) + `<div style="margin:0 0 6px">${dir.address}</div><div>${maps}</div><div><br></div>` +
       UL(dir.items.map((it: any) => `<b>${it.title}</b> – ${it.body}`));
   }
-  if (id === 'schedule') {
-    return H(T.sched_title[l]) + P(T.sched_desc[l]) + docs(T.sched_items[l].map((n: string, i: number) => ({ link: T.sched_links[i], title: n, type: 'pdf', desc: '' })));
-  }
-  if (id === 'od') return H(T.od_title[l]) + UL(T.od_items[l].map((r: string[]) => `${r[0]} – ${r[1]}`));
   if (id === 'trial') {
     return H(T.trial_title[l]) + `<div>${sentence(T.trial_start[l])} ${T.trial_bring_title[l]}</div>` + UL(T.trial_items[l]) + P(T.trial_meals[l]);
   }
-  if (id === 'after_visit') return H(T.after_title[l]) + P(T.after_intro[l]) + docs(T.after_items[l]);
-  if (id === 'survey') return H(T.survey_title[l]) + `<div>${T.survey_intro[l]}</div>` + OL(T.survey_items[l]);
+  if (id === 'after_visit') return H(T.after_title[l]) + P(T.after_intro[l]) + docs(T.after_items[l]) + P(T.after_next[l]);
   if (id === 'visit_cta') return `<div style="margin:0 0 8px">${T.visit_cta_desc[l].trim()}</div><div>${BTN(d.calLink, noArrow(T.visit_btn[l]))}</div><div><br></div>`;
   return '';
 }
@@ -125,11 +124,11 @@ export const companionSms = (lang: Lang, signature: string, greet?: Greet) =>
   forms(`${T.companion_msg[lang]}\n\n${signature}`, greet || { name: '', title: 'pan' });
 
 export const PRESETS: { label: string; mods: string[] }[] = [
-  { label: 'Hello email', mods: ['hello', 'pricing', 'included', 'process', 'visit_cta'] },
-  { label: 'Potwierdzenie wizyty', mods: ['confirm', 'hello'] },
+  // fees, the daily plan and the school's story are in the presentation — the mails stay short
+  { label: 'Hello email', mods: ['hello', 'process', 'visit_cta'] },
+  { label: 'Potwierdzenie wizyty', mods: ['confirm', 'hello', 'directions'] },
+  { label: 'Po wizycie', mods: ['after_visit'] },
   { label: 'Cennik', mods: ['hello', 'pricing', 'included', 'visit_cta'] },
-  { label: 'Po dniu otwartym', mods: ['hello', 'process', 'directions', 'visit_cta'] },
-  { label: 'Ankieta', mods: ['survey', 'visit_cta'] },
   { label: 'Prawie na miejscu!', mods: ['enrollment_confirm'] },
   { label: 'Witamy na pokładzie!', mods: ['welcome_aboard'] },
 ];

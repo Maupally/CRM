@@ -269,7 +269,7 @@ export const TEMPLATES: TplCategory[] = [
  }
 ];
 
-export const MOD_ORDER: string[] = ["confirm","hello","pricing","included","process","directions","schedule","od","trial","after_visit","survey","visit_cta","enrollment_confirm","welcome_aboard"];
+export const MOD_ORDER: string[] = ["confirm","hello","pricing","included","process","directions","trial","after_visit","visit_cta","enrollment_confirm","welcome_aboard"];
 export const MODULES: { id: string; label: Bi; desc: Bi }[] = [
  {
   "id": "confirm",
@@ -338,28 +338,6 @@ export const MODULES: { id: string; label: Bi; desc: Bi }[] = [
   }
  },
  {
-  "id": "schedule",
-  "label": {
-   "pl": "Plan dnia",
-   "en": "Daily schedule"
-  },
-  "desc": {
-   "pl": "Linki do planów",
-   "en": "Download links"
-  }
- },
- {
-  "id": "od",
-  "label": {
-   "pl": "Dzień Otwarty",
-   "en": "Open Day"
-  },
-  "desc": {
-   "pl": "Harmonogram OD",
-   "en": "OD schedule"
-  }
- },
- {
   "id": "trial",
   "label": {
    "pl": "Dzień próbny",
@@ -379,17 +357,6 @@ export const MODULES: { id: string; label: Bi; desc: Bi }[] = [
   "desc": {
    "pl": "Umowy i prezentacja",
    "en": "Contracts & pres."
-  }
- },
- {
-  "id": "survey",
-  "label": {
-   "pl": "Ankieta przed wizytą",
-   "en": "Pre-visit survey"
-  },
-  "desc": {
-   "pl": "6 pytań przed spotkaniem",
-   "en": "6 questions before meeting"
   }
  },
  {
@@ -429,6 +396,7 @@ export const MODULES: { id: string; label: Bi; desc: Bi }[] = [
 export const PLACES: Record<string, any> = {
  "katowice": {
   "calLink": "https://calendar.app.google/L9C5AazgTACpPQP48",
+  "directionsLink": "https://www.instagram.com/p/DgPP7WLj3BT/",
   "mapsLink": "https://www.google.com/maps/dir/?api=1&destination=50.2605682,19.0185005&destination_place_id=ChIJ0_Y92NPPFkcRAajm44R6Cgs",
   "process": {
    "pl": {
@@ -859,6 +827,10 @@ export const T: Record<string, any> = {
    }
   ]
  },
+ "after_next": {
+  "pl": "Kolejnym krokiem jest dzień próbny – {Państwa|Pana|Pani} dziecko spędzi u nas kilka godzin, pozna nauczycieli i kolegów i weźmie udział w zajęciach. Proszę dać znać, który termin {Państwu|Panu|Pani} odpowiada, a wszystko przygotujemy.",
+  "en": "The next step is a trial day – your child will spend a few hours with us, meet the teachers and classmates and join the lessons. Just let me know which date suits you and we will get everything ready."
+ },
  "archived_links": [
   {
    "label": "Stara prezentacja Maple Bear (z Hello maila, przewodnik po filozofii i sieci szkół)",
@@ -969,7 +941,7 @@ export const T: Record<string, any> = {
   "en": "After your visit"
  },
  "after_intro": {
-  "pl": "W załączeniu {znajdziecie Państwo|znajdzie Pan|znajdzie Pani} prezentację oraz wzory umów do wglądu przed podpisaniem.",
+  "pl": "W załączeniu {znajdziecie Państwo|znajdzie Pan|znajdzie Pani} prezentację oraz wzory umów do wglądu.",
   "en": "Please find attached our presentation and sample contracts for your review before signing."
  },
  "after_items": {
