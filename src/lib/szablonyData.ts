@@ -831,7 +831,7 @@ export const T: Record<string, any> = {
     "type": "PDF",
     "title": "Prezentacja Maple Bear",
     "desc": "Krótki przewodnik po filozofii i globalnej sieci szkół.",
-    "link": "https://drive.google.com/file/d/1_nlMAkT1B_0-4loQF69tlZ5UZAM3nqSv/view",
+    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Pobierz prezentację →"
    }
   ],
@@ -854,11 +854,23 @@ export const T: Record<string, any> = {
     "type": "PDF",
     "title": "Maple Bear presentation",
     "desc": "A short guide to our philosophy and global school network.",
-    "link": "https://drive.google.com/file/d/1_nlMAkT1B_0-4loQF69tlZ5UZAM3nqSv/view",
+    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Download presentation →"
    }
   ]
  },
+ "archived_links": [
+  {
+   "label": "Stara prezentacja Maple Bear (z Hello maila, przewodnik po filozofii i sieci szkół)",
+   "link": "https://drive.google.com/file/d/1_nlMAkT1B_0-4loQF69tlZ5UZAM3nqSv/view",
+   "replaced": "2026-11-30"
+  },
+  {
+   "label": "Stara prezentacja Maple Bear (z maila po wizycie)",
+   "link": "https://drive.google.com/file/d/1qMWh-BFPfjr3C7ibt1LeaAxtzLmq_CVW/view?usp=sharing",
+   "replaced": "2026-11-30"
+  }
+ ],
  "sched_title": {
   "pl": "Plany dnia",
   "en": "Daily schedules"
@@ -966,7 +978,7 @@ export const T: Record<string, any> = {
     "type": "PDF",
     "title": "Prezentacja Maple Bear",
     "desc": "Przewodnik po filozofii, programie i globalnej sieci szkół.",
-    "link": "https://drive.google.com/file/d/1qMWh-BFPfjr3C7ibt1LeaAxtzLmq_CVW/view?usp=sharing",
+    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Pobierz prezentację →"
    },
    {
@@ -989,7 +1001,7 @@ export const T: Record<string, any> = {
     "type": "PDF",
     "title": "Maple Bear presentation",
     "desc": "Guide to our philosophy, programme and global school network.",
-    "link": "https://drive.google.com/file/d/1qMWh-BFPfjr3C7ibt1LeaAxtzLmq_CVW/view?usp=sharing",
+    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Download →"
    },
    {
