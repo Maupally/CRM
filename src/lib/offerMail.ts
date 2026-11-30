@@ -54,7 +54,7 @@ function section(id: string, o: MailOpts): string {
   }
   if (id === 'hello') {
     const intro = o.mods.includes('confirm') ? '' : P(T.hello_body[l]);
-    return intro + H(T.pillars_title[l]) + UL(T.pillars[l]) + H(T.materials_title[l]) + `<div style="height:6px"></div>` + docs(T.mat_items[l]);
+    return intro + H(T.pillars_title[l]) + UL(T.pillars[l]) + H(T.materials_title[l]) + `<div style="margin:0 0 8px">${T.materials_intro[l]}</div>` + docs(T.mat_items[l]);
   }
   if (id === 'process') {
     const p = d.process[l];

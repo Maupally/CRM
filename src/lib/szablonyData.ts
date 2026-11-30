@@ -760,6 +760,13 @@ export const T: Record<string, any> = {
  "mat_items": {
   "pl": [
    {
+    "type": "PDF",
+    "title": "Prezentacja Maple Bear",
+    "desc": "Plany zajęć, czesne i inne praktyczne informacje o szkole.",
+    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
+    "cta": "Pobierz prezentację →"
+   },
+   {
     "type": "Wideo",
     "title": "Dzień z życia Maple Bear",
     "desc": "Zobacz, jak wygląda nauka oparta na ciekawości i kreatywności.",
@@ -772,16 +779,16 @@ export const T: Record<string, any> = {
     "desc": "Innowacje edukacyjne i sukcesy uczniów Maple Bear z całego świata.",
     "link": "https://issuu.com/maplebearcee/docs/the_bear_2025_2026_hq",
     "cta": "Przeczytaj najnowszy numer →"
-   },
-   {
-    "type": "PDF",
-    "title": "Prezentacja Maple Bear",
-    "desc": "Czesne, plany zajęć, program i filozofia szkoły – wszystko w jednym miejscu.",
-    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
-    "cta": "Pobierz prezentację →"
    }
   ],
   "en": [
+   {
+    "type": "PDF",
+    "title": "Maple Bear presentation",
+    "desc": "Class timetables, tuition and other practical information about the school.",
+    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
+    "cta": "Download presentation →"
+   },
    {
     "type": "Video",
     "title": "A day in the life of Maple Bear",
@@ -795,15 +802,12 @@ export const T: Record<string, any> = {
     "desc": "Educational innovations and student successes from around the world.",
     "link": "https://issuu.com/maplebearcee/docs/the_bear_2025_2026_hq",
     "cta": "Read the latest issue →"
-   },
-   {
-    "type": "PDF",
-    "title": "Maple Bear presentation",
-    "desc": "Tuition, class timetables, the programme and our philosophy – all in one place.",
-    "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
-    "cta": "Download presentation →"
    }
   ]
+ },
+ "materials_intro": {
+  "pl": "Plany zajęć, czesne i inne ważne informacje {znajdziecie Państwo|znajdzie Pan|znajdzie Pani} w naszej prezentacji poniżej.",
+  "en": "You will find class timetables, tuition and other key information in our presentation below."
  },
  "after_next": {
   "pl": "Kolejnym krokiem jest dzień próbny – {Państwa|Pana|Pani} dziecko spędzi u nas kilka godzin, pozna nauczycieli i kolegów i weźmie udział w zajęciach. Proszę dać znać, który termin {Państwu|Panu|Pani} odpowiada, a wszystko przygotujemy.",
@@ -927,7 +931,7 @@ export const T: Record<string, any> = {
    {
     "type": "PDF",
     "title": "Prezentacja Maple Bear",
-    "desc": "Czesne, plany zajęć, program i filozofia szkoły – wszystko w jednym miejscu.",
+    "desc": "Plany zajęć, czesne i inne praktyczne informacje o szkole.",
     "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Pobierz prezentację →"
    },
@@ -950,7 +954,7 @@ export const T: Record<string, any> = {
    {
     "type": "PDF",
     "title": "Maple Bear presentation",
-    "desc": "Tuition, class timetables, the programme and our philosophy – all in one place.",
+    "desc": "Class timetables, tuition and other practical information about the school.",
     "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Download →"
    },
