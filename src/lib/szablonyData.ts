@@ -269,7 +269,7 @@ export const TEMPLATES: TplCategory[] = [
  }
 ];
 
-export const MOD_ORDER: string[] = ["confirm","hello","pricing","included","process","directions","trial","after_visit","visit_cta","enrollment_confirm","welcome_aboard"];
+export const MOD_ORDER: string[] = ["confirm","hello","process","directions","trial","after_visit","visit_cta","enrollment_confirm","welcome_aboard"];
 export const MODULES: { id: string; label: Bi; desc: Bi }[] = [
  {
   "id": "confirm",
@@ -291,28 +291,6 @@ export const MODULES: { id: string; label: Bi; desc: Bi }[] = [
   "desc": {
    "pl": "Powitanie + 5 filarów",
    "en": "Greeting + 5 pillars"
-  }
- },
- {
-  "id": "pricing",
-  "label": {
-   "pl": "Cennik + zniżki",
-   "en": "Pricing + discounts"
-  },
-  "desc": {
-   "pl": "Czesne, opłaty i rabaty",
-   "en": "Tuition, fees & discounts"
-  }
- },
- {
-  "id": "included",
-  "label": {
-   "pl": "Co w cenie",
-   "en": "Included"
-  },
-  "desc": {
-   "pl": "Co obejmuje czesne",
-   "en": "What tuition covers"
   }
  },
  {
@@ -798,7 +776,7 @@ export const T: Record<string, any> = {
    {
     "type": "PDF",
     "title": "Prezentacja Maple Bear",
-    "desc": "Krótki przewodnik po filozofii i globalnej sieci szkół.",
+    "desc": "Czesne, plany zajęć, program i filozofia szkoły – wszystko w jednym miejscu.",
     "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Pobierz prezentację →"
    }
@@ -821,7 +799,7 @@ export const T: Record<string, any> = {
    {
     "type": "PDF",
     "title": "Maple Bear presentation",
-    "desc": "A short guide to our philosophy and global school network.",
+    "desc": "Tuition, class timetables, the programme and our philosophy – all in one place.",
     "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Download presentation →"
    }
@@ -941,15 +919,15 @@ export const T: Record<string, any> = {
   "en": "After your visit"
  },
  "after_intro": {
-  "pl": "W załączeniu {znajdziecie Państwo|znajdzie Pan|znajdzie Pani} prezentację oraz wzory umów do wglądu.",
-  "en": "Please find attached our presentation and sample contracts for your review before signing."
+  "pl": "W załączeniu {znajdziecie Państwo|znajdzie Pan|znajdzie Pani} prezentację (z czesnym i planami zajęć) oraz wzory umów do wglądu.",
+  "en": "Please find attached our presentation (with tuition and class timetables) and sample contracts for your review before signing."
  },
  "after_items": {
   "pl": [
    {
     "type": "PDF",
     "title": "Prezentacja Maple Bear",
-    "desc": "Przewodnik po filozofii, programie i globalnej sieci szkół.",
+    "desc": "Czesne, plany zajęć, program i filozofia szkoły – wszystko w jednym miejscu.",
     "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Pobierz prezentację →"
    },
@@ -972,7 +950,7 @@ export const T: Record<string, any> = {
    {
     "type": "PDF",
     "title": "Maple Bear presentation",
-    "desc": "Guide to our philosophy, programme and global school network.",
+    "desc": "Tuition, class timetables, the programme and our philosophy – all in one place.",
     "link": "https://docs.google.com/presentation/d/1i4JvWqoerpYCtN16kzCaklSnTK_YLH7hKEUeKHrclwM/edit?usp=sharing",
     "cta": "Download →"
    },

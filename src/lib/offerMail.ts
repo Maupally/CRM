@@ -2,7 +2,7 @@
  * The offer / newsletter e-mail for parents — the same table-based HTML the old Szablony tool built
  * (it pastes into Gmail with its layout), with prices taken from the fee book for the chosen school year.
  */
-import { CITY_NAME, materialsText, pln, type City, type FeeYear } from '../../shared/fees';
+import { CITY_NAME, type City, type FeeYear } from '../../shared/fees';
 import { MOD_ORDER, PLACES, T } from './szablonyData';
 import { forms, greetingLine, type Greet } from '../../shared/greeting';
 
@@ -20,7 +20,7 @@ export interface MailOpts {
 }
 
 // Looks like a mail typed by hand in Gmail: no banner, no coloured boxes — plain lines, a bold heading now and then,
-// simple lists, fees in a plain table and materials as light outlined buttons. Gmail's own markup is <div>s with an empty <div><br></div> between paragraphs.
+// simple lists and materials as light outlined buttons. Gmail's own markup is <div>s with an empty <div><br></div> between paragraphs.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const P = (t: string) => `<div>${t}</div><div><br></div>`;
 const H = (t: string) => `<div><b>${t}</b></div>`;
@@ -32,38 +32,12 @@ const A = (href: string, text: string) => `<a href="${href}" style="color:${LINK
 const RED = 'rgb(192,20,15)';
 const BTN = (href: string, text: string) =>
   `<a href="${href}" style="display:inline-block;padding:6px 12px;border:1px solid ${RED};border-radius:6px;color:${RED};text-decoration:none;font-weight:bold;white-space:nowrap">${text}</a>`;
-const TD = 'padding:6px 12px 6px 0;border-bottom:1px solid #e5e5e5;vertical-align:top';
-const TABLE = (head: string[], rows: string[][], right: number[] = []) =>
-  `<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:4px 0 0;color:inherit;font-size:inherit;font-family:inherit">` +
-  (head.length ? `<tr>${head.map((h, i) => `<td style="${TD};font-weight:bold;color:#555;font-size:12px${right.includes(i) ? ';text-align:right' : ''}">${h}</td>`).join('')}</tr>` : '') +
-  rows.map((r) => `<tr>${r.map((c, i) => `<td style="${TD}${right.includes(i) ? ';text-align:right;white-space:nowrap' : ''}">${c}</td>`).join('')}</tr>`).join('') +
-  `</table><div><br></div>`;
 /** "Pobierz prezentację →" → "Pobierz prezentację" — arrows are what a template looks like, not a person */
 const noArrow = (t: string) => t.replace(/\s*[→»>]+\s*$/, '');
 const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const sentence = (t: string) => (/[.!?:]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
 const docItem = (m: any) => `<div style="margin:0 0 8px">${BTN(m.link, m.title)}${m.desc ? `<div style="margin:3px 0 0;color:#555;font-size:12px">${m.desc}</div>` : ""}</div>`;
 const docs = (items: any[]) => items.map(docItem).join('') + '<div><br></div>';
-
-function priceTable(f: FeeYear, l: Lang) {
-  const mat = f.rows.some((r) => materialsText(r, l));
-  const en = l === 'en';
-  const head = [en ? 'Stage' : 'Etap', en ? 'Tuition / month' : 'Czesne / mies.', en ? 'Enrolment fee' : 'Opłata rekrutacyjna', ...(mat ? [en ? 'Materials' : 'Materiały'] : [])];
-  const rows = f.rows.map((r) => [
-    `${esc(r.level[l])}${r.months ? `<br><span style="color:#777;font-size:12px">${r.months} ${en ? 'months a year' : 'mies. w roku'}</span>` : ''}`,
-    `<b>${pln(r.monthly, l)}</b>`, r.enrol ? pln(r.enrol, l) : '—', ...(mat ? [materialsText(r, l) || '—'] : []),
-  ]);
-  return TABLE(head, rows, mat ? [1, 2, 3] : [1, 2]);
-}
-const itemTable = (items: FeeYear['discounts'], l: Lang) =>
-  TABLE([], items.map((r) => [`${esc(r.label[l])}${r.note?.[l] ? `<br><span style="color:#777;font-size:12px">${esc(r.note[l])}</span>` : ''}`, `<b>${esc(r.value[l])}</b>`]), [1]);
-
-const yearTitle = (year: string, l: Lang, when?: 'now' | 'next') => {
-  const start = year.split('/')[0];
-  const hint = when === 'now' ? (l === 'en' ? ' (starting now)' : ' (start teraz)')
-    : when === 'next' ? (l === 'en' ? ` (from September ${start})` : ` (od września ${start})`) : '';
-  return `${l === 'en' ? 'Fees' : 'Cennik'} ${year}${hint}`;
-};
 
 function section(id: string, o: MailOpts): string {
   const l = o.lang;
@@ -79,17 +53,6 @@ function section(id: string, o: MailOpts): string {
   if (id === 'hello') {
     const intro = o.mods.includes('confirm') ? '' : P(T.hello_body[l]);
     return intro + H(T.pillars_title[l]) + UL(T.pillars[l]) + H(T.materials_title[l]) + `<div style="height:6px"></div>` + docs(T.mat_items[l]);
-  }
-  if (id === 'pricing') {
-    const one = (year: string, f: FeeYear, when?: 'now' | 'next') => H(yearTitle(year, l, when)) + priceTable(f, l) +
-      (f.extras.length ? H(l === 'en' ? 'Paid extras' : 'Dodatkowo płatne') + itemTable(f.extras, l) : '');
-    return one(o.year, o.fees, o.next ? 'now' : undefined) + (o.next ? one(o.next.year, o.next.fees, 'next') : '') +
-      (o.fees.discounts.length ? H(T.discounts_title[l]) + itemTable(o.fees.discounts, l) : '');
-  }
-  if (id === 'included') {
-    const f = o.fees;
-    return H(T.included_title[l]) + UL(f.included[l].map(esc)) +
-      (f.notIncluded[l].length ? H(l === 'pl' ? 'Nie jest wliczone w czesne' : 'Not included in tuition') + UL(f.notIncluded[l].map(esc)) : '');
   }
   if (id === 'process') {
     const p = d.process[l];
@@ -128,7 +91,6 @@ export const PRESETS: { label: string; mods: string[] }[] = [
   { label: 'Hello email', mods: ['hello', 'process', 'visit_cta'] },
   { label: 'Potwierdzenie wizyty', mods: ['confirm', 'hello', 'directions'] },
   { label: 'Po wizycie', mods: ['after_visit'] },
-  { label: 'Cennik', mods: ['hello', 'pricing', 'included', 'visit_cta'] },
   { label: 'Prawie na miejscu!', mods: ['enrollment_confirm'] },
   { label: 'Witamy na pokładzie!', mods: ['welcome_aboard'] },
 ];
