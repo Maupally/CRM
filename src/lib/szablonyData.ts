@@ -400,7 +400,7 @@ export const PLACES: Record<string, any> = {
   "mapsLink": "https://www.google.com/maps/dir/?api=1&destination=50.2605682,19.0185005&destination_place_id=ChIJ0_Y92NPPFkcRAajm44R6Cgs",
   "process": {
    "pl": {
-    "intro": "Dołączenie do nas to cztery proste kroki, bez stresu i w atmosferze otwartości, którą żyjemy każdego dnia.",
+    "intro": "Dołączenie do nas to cztery proste kroki:",
     "steps": [
      {
       "n": "1",
@@ -414,18 +414,18 @@ export const PLACES: Record<string, any> = {
      },
      {
       "n": "3",
-      "title": "Experience Day",
+      "title": "Dzień próbny",
       "body": "{Państwa|Pana|Pani} dziecko spędzi u nas kilka godzin. Pozna nauczycieli i kolegów, weźmie udział w zajęciach i poczuje atmosferę otwartości i ciekawości, którą żyjemy każdego dnia."
      },
      {
       "n": "4",
-      "title": "Decyzja",
-      "body": "Gdy decyzja zapadnie, podpiszemy umowę i ustalimy warunki płatności. Witamy {Państwa|Pana|Pani} dziecko w Maple Bear."
+      "title": "Umowa",
+      "body": "Po dniu próbnym podpisujemy umowę, w szkole albo zdalnie. Witamy {Państwa|Pana|Pani} dziecko w Maple Bear."
      }
     ]
    },
    "en": {
-    "intro": "Joining us is four simple steps - no stress, just the open and welcoming atmosphere we live by every day.",
+    "intro": "Joining us takes four simple steps:",
     "steps": [
      {
       "n": "1",
@@ -439,13 +439,13 @@ export const PLACES: Record<string, any> = {
      },
      {
       "n": "3",
-      "title": "Experience Day",
+      "title": "Trial day",
       "body": "Your child will spend a few hours with us. They will meet the teachers and classmates, take part in classes, and experience the atmosphere of openness and curiosity we live by every day."
      },
      {
       "n": "4",
-      "title": "Decision",
-      "body": "Once you decide, we sign the contract and agree on payment terms. Welcome to Maple Bear."
+      "title": "Contract",
+      "body": "After the trial day we sign the contract, at school or remotely. Welcome to Maple Bear."
      }
     ]
    }
@@ -488,7 +488,7 @@ export const PLACES: Record<string, any> = {
   "mapsLink": "https://www.google.com/maps/dir/?api=1&destination=50.0375974,19.9814333&destination_place_id=ChIJ7T6eyx1FFkcRO-O1KMIvP_k",
   "process": {
    "pl": {
-    "intro": "Dołączenie do nas to cztery proste kroki, bez stresu i w atmosferze otwartości, którą żyjemy każdego dnia.",
+    "intro": "Dołączenie do nas to cztery proste kroki:",
     "steps": [
      {
       "n": "1",
@@ -502,18 +502,18 @@ export const PLACES: Record<string, any> = {
      },
      {
       "n": "3",
-      "title": "Experience Day",
+      "title": "Dzień próbny",
       "body": "{Państwa|Pana|Pani} dziecko spędzi u nas kilka godzin. Pozna nauczycieli i kolegów, weźmie udział w zajęciach i poczuje atmosferę otwartości i ciekawości, którą żyjemy każdego dnia."
      },
      {
       "n": "4",
-      "title": "Decyzja",
-      "body": "Gdy decyzja zapadnie, podpiszemy umowę i ustalimy warunki płatności. Witamy {Państwa|Pana|Pani} dziecko w Maple Bear."
+      "title": "Umowa",
+      "body": "Po dniu próbnym podpisujemy umowę, w szkole albo zdalnie. Witamy {Państwa|Pana|Pani} dziecko w Maple Bear."
      }
     ]
    },
    "en": {
-    "intro": "Joining us is four simple steps - no stress, just the open and welcoming atmosphere we live by every day.",
+    "intro": "Joining us takes four simple steps:",
     "steps": [
      {
       "n": "1",
@@ -527,13 +527,13 @@ export const PLACES: Record<string, any> = {
      },
      {
       "n": "3",
-      "title": "Experience Day",
+      "title": "Trial day",
       "body": "Your child will spend a few hours with us. They will meet the teachers and classmates, take part in classes, and experience the atmosphere of openness and curiosity we live by every day."
      },
      {
       "n": "4",
-      "title": "Decision",
-      "body": "Once you decide, we sign the contract and agree on payment terms. Welcome to Maple Bear."
+      "title": "Contract",
+      "body": "After the trial day we sign the contract, at school or remotely. Welcome to Maple Bear."
      }
     ]
    }
@@ -576,7 +576,7 @@ export const PLACES: Record<string, any> = {
   "mapsLink": "https://www.google.com/maps/dir/?api=1&destination=51.101019,17.0415919&destination_place_id=ChIJIbQ3lTnDD0cRBgu2XIL92Mc",
   "process": {
    "pl": {
-    "intro": "Dołączenie do nas to cztery proste kroki, bez stresu i w atmosferze otwartości, którą żyjemy każdego dnia.",
+    "intro": "Dołączenie do nas to cztery proste kroki:",
     "steps": [
      {
       "n": "1",
@@ -590,18 +590,18 @@ export const PLACES: Record<string, any> = {
      },
      {
       "n": "3",
-      "title": "Experience Day",
+      "title": "Dzień próbny",
       "body": "{Państwa|Pana|Pani} dziecko spędzi u nas kilka godzin. Pozna nauczycieli i kolegów, weźmie udział w zajęciach i poczuje atmosferę otwartości i ciekawości, którą żyjemy każdego dnia."
      },
      {
       "n": "4",
-      "title": "Decyzja",
-      "body": "Gdy decyzja zapadnie, podpiszemy umowę i ustalimy warunki płatności. Witamy {Państwa|Pana|Pani} dziecko w Maple Bear."
+      "title": "Umowa",
+      "body": "Po dniu próbnym podpisujemy umowę, w szkole albo zdalnie. Witamy {Państwa|Pana|Pani} dziecko w Maple Bear."
      }
     ]
    },
    "en": {
-    "intro": "Joining us is four simple steps - no stress, just the open and welcoming atmosphere we live by every day.",
+    "intro": "Joining us takes four simple steps:",
     "steps": [
      {
       "n": "1",
@@ -615,13 +615,13 @@ export const PLACES: Record<string, any> = {
      },
      {
       "n": "3",
-      "title": "Experience Day",
+      "title": "Trial day",
       "body": "Your child will spend a few hours with us. They will meet the teachers and classmates, take part in classes, and experience the atmosphere of openness and curiosity we live by every day."
      },
      {
       "n": "4",
-      "title": "Decision",
-      "body": "Once you decide, we sign the contract and agree on payment terms. Welcome to Maple Bear."
+      "title": "Contract",
+      "body": "After the trial day we sign the contract, at school or remotely. Welcome to Maple Bear."
      }
     ]
    }
@@ -725,18 +725,18 @@ export const T: Record<string, any> = {
  },
  "pillars": {
   "pl": [
-   "Canada Education Superpower - edukacja \"Made in Canada\", uznawana za jedną z najlepszych na świecie.",
-   "Bilingual Education - angielski nie jest u nas lekcją, to język, w którym dzieci myślą i działają.",
-   "Unique Positioning - to, co najlepsze z polskiego i kanadyjskiego systemu w jednej szkole.",
-   "Program, Training & Quality Assurance - nauczyciele podwójnie weryfikowani i szkoleni przez ekspertów z Kanady.",
-   "Global Education Network - część globalnej sieci ponad 500 szkół."
+   "<b>Kanadyjska edukacja</b> – nauka przez zabawę, pytania, działanie i wspólne projekty",
+   "<b>Edukacja dwujęzyczna</b> – w przedszkolu nawet 90% zajęć po angielsku",
+   "<b>Program polsko-kanadyjski</b> – polska podstawa programowa i kanadyjskie curriculum z kanadyjską metodyką",
+   "<b>Szkolenia i kontrola jakości</b> – regularne szkolenia z trenerami z Kanady i coroczne audyty każdej szkoły",
+   "<b>Globalna sieć</b> – ponad 500 szkół Maple Bear w 38 krajach"
   ],
   "en": [
-   "Canada Education Superpower - \"Made in Canada\" education, recognised as one of the best in the world.",
-   "Bilingual Education - English is not just a lesson; it is the language children think and act in.",
-   "Unique Positioning - the best of the Polish and Canadian systems in one school.",
-   "Program, Training & Quality Assurance - teachers doubly verified and trained by Canadian experts.",
-   "Global Education Network - part of a global network of over 500 schools."
+   "<b>Canadian education</b> – learning through play, questions, hands-on work and shared projects",
+   "<b>Bilingual education</b> – up to 90% of preschool lessons in English",
+   "<b>Polish-Canadian programme</b> – the Polish core curriculum and the Canadian curriculum with Canadian teaching methods",
+   "<b>Training and quality assurance</b> – regular training with Canadian trainers and a yearly audit of every school",
+   "<b>Global network</b> – over 500 Maple Bear schools in 38 countries"
   ]
  },
  "pricing_title": {
@@ -1023,7 +1023,7 @@ export const T: Record<string, any> = {
   "en": "Schedule your visit"
  },
  "visit_cta_desc": {
-  "pl": "Chętnie pokażemy {Państwu|Panu|Pani} szkołę. Wybierz dogodny termin:",
+  "pl": "Chętnie pokażemy {Państwu|Panu|Pani} szkołę. Dogodny termin można wybrać tutaj:",
   "en": "We'd love to show you around. Book a time that works for you:"
  },
  "visit_btn": {
